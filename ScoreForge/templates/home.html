@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ScoreForge — Student Performance Predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #18181f;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.18);
+  --text: #f0f0f5;
+  --muted: #6b6b80;
+  --accent: #7c6af7;
+  --accent2: #f76ac0;
+  --accent3: #6af7c8;
+  --glow: rgba(124,106,247,0.3);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND GRID */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(124,106,247,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,106,247,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* RADIAL GLOWS */
+.glow-orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  z-index: 0;
+}
+.glow-orb-1 { width: 500px; height: 500px; background: rgba(124,106,247,0.12); top: -100px; left: -100px; }
+.glow-orb-2 { width: 400px; height: 400px; background: rgba(247,106,192,0.08); bottom: 200px; right: -100px; }
+.glow-orb-3 { width: 300px; height: 300px; background: rgba(106,247,200,0.06); top: 50%; left: 40%; }
+
+/* LAYOUT */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 56px;
+  animation: fadeDown 0.6s ease both;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  font-family: 'Syne', sans-serif;
+  color: white;
+  box-shadow: 0 0 20px var(--glow);
+}
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.logo-text span { color: var(--accent); }
+
+.badge {
+  background: rgba(124,106,247,0.12);
+  border: 1px solid rgba(124,106,247,0.25);
+  color: var(--accent);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  margin-bottom: 64px;
+  animation: fadeUp 0.7s ease both 0.1s;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(124,106,247,0.08);
+  border: 1px solid rgba(124,106,247,0.2);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+h1 .gradient-text {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* STEP LABELS */
+.step-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.step-num {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.step-label h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* CARD */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 24px;
+  transition: border-color 0.2s;
+  animation: fadeUp 0.6s ease both;
+}
+
+.card:hover { border-color: var(--border-hover); }
+
+/* SUBJECT PICKER */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.subject-chip {
+  position: relative;
+}
+
+.subject-chip input[type="checkbox"] {
+  position: absolute;
+  opacity: 0; width: 0; height: 0;
+}
+
+.subject-chip label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  background: var(--surface2);
+  user-select: none;
+}
+
+.subject-chip label:hover {
+  border-color: var(--border-hover);
+  background: rgba(255,255,255,0.04);
+  transform: translateY(-2px);
+}
+
+.subject-chip input:checked + label {
+  border-color: var(--chip-color, var(--accent));
+  background: color-mix(in srgb, var(--chip-color, var(--accent)) 10%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--chip-color, var(--accent)) 25%, transparent);
+}
+
+.chip-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.chip-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+}
+
+.subject-chip input:checked + label .chip-name {
+  color: var(--text);
+}
+
+.select-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+/* FORM GRID */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.form-field select,
+.form-field input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+}
+
+.form-field select:focus,
+.form-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap::after {
+  content: '⌄';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  font-size: 16px;
+}
+
+/* MIDTERM SECTION */
+.midterm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.midterm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.midterm-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.midterm-icon {
+  font-size: 16px;
+}
+
+/* SUBMIT BUTTON */
+.submit-area {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  color: white;
+  padding: 16px 48px;
+  border-radius: 100px;
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.3s;
+  box-shadow: 0 8px 32px rgba(124,106,247,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(124,106,247,0.45);
+}
+
+.btn-submit:hover::before { opacity: 1; }
+.btn-submit:active { transform: translateY(0); }
+
+/* DIVIDER */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 48px 0 32px;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-divider span {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* RESULTS */
+.results-hero {
+  background: linear-gradient(135deg, rgba(124,106,247,0.1), rgba(247,106,192,0.08));
+  border: 1px solid rgba(124,106,247,0.2);
+  border-radius: var(--radius);
+  padding: 40px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.5s ease both;
+}
+
+.results-hero-left h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.overall-score {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -4px;
+}
+
+.overall-grade-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.grade-bar-wrap {
+  flex: 1;
+  min-width: 260px;
+}
+
+.grade-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grade-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.grade-bar-label {
+  width: 18px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.grade-bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.grade-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(.23,1,.32,1);
+}
+
+.grade-bar-count {
+  width: 16px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* SUBJECT RESULT CARDS */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.3s;
+  animation: fadeUp 0.5s ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--card-color, var(--accent)), transparent);
+}
+
+.result-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.rc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.rc-subject {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rc-icon {
+  font-size: 22px;
+  width: 44px; height: 44px;
+  background: color-mix(in srgb, var(--card-color, var(--accent)) 12%, transparent);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.rc-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.rc-grade {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+
+.rc-scores {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.rc-score-main {
+  flex: 1;
+}
+
+.rc-score-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 2px;
+}
+
+.rc-score-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--card-color, var(--accent));
+}
+
+.rc-score-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rc-midterm-box {
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.rc-progress {
+  margin-bottom: 16px;
+}
+
+.rc-progress-track {
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rc-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--card-color, var(--accent)), color-mix(in srgb, var(--card-color, var(--accent)) 60%, white));
+  transition: width 1.2s cubic-bezier(.23,1,.32,1);
+}
+
+.rc-compare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.compare-arrow {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.compare-up { color: #6af7c8; }
+.compare-down { color: #f76a6a; }
+.compare-eq { color: var(--muted); }
+
+.rc-recs {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.rc-recs-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.rec-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(240,240,245,0.7);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.rec-item::before {
+  content: '→';
+  color: var(--card-color, var(--accent));
+  flex-shrink: 0;
+  margin-top: 0px;
+  font-size: 11px;
+}
+
+/* ERROR BANNER */
+.error-banner {
+  background: rgba(247, 106, 106, 0.1);
+  border: 1px solid rgba(247, 106, 106, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  color: #f76a6a;
+  font-size: 14px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* stagger cards */
+.result-card:nth-child(1) { animation-delay: 0.05s; }
+.result-card:nth-child(2) { animation-delay: 0.10s; }
+.result-card:nth-child(3) { animation-delay: 0.15s; }
+.result-card:nth-child(4) { animation-delay: 0.20s; }
+.result-card:nth-child(5) { animation-delay: 0.25s; }
+.result-card:nth-child(6) { animation-delay: 0.30s; }
+
+/* LOADING STATE */
+.btn-submit.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* RANGE INPUT */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--val, 42%), rgba(255,255,255,0.1) var(--val, 42%));
+  border-radius: 2px;
+  outline: none;
+  border: none !important;
+  padding: 0 !important;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.range-value {
+  text-align: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+/* PROFILE QUESTIONS */
+.profile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pq-block {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pq-block:last-child { border-bottom: none; padding-bottom: 0; }
+.pq-block:first-child { padding-top: 0; }
+
+.pq-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pq-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.pq-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 9px 18px;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+  outline: none;
+}
+
+.pill:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+}
+
+.pill.active {
+  background: rgba(124,106,247,0.14);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 0 12px rgba(124,106,247,0.2);
+}
+
+.pq-slider-wrap {
+  max-width: 480px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 32px 0 0;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 48px;
+}
+</style>
+</head>
+<body>
+
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+<div class="glow-orb glow-orb-3"></div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-mark">SF</div>
+      <div class="logo-text">Score<span>Forge</span></div>
+    </div>
+    <div class="badge">ML Predictor v2.0</div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">AI-Powered Prediction</div>
+    <h1>Know your <span class="gradient-text">end-term score</span><br/>before the exam</h1>
+    <p class="hero-sub">Enter your profile and mid-term scores. Our ML models will predict your end-term performance across every subject you choose.</p>
+  </div>
+
+  <!-- ERROR -->
+  {% if error %}
+  <div class="error-banner">
+    <span>⚠</span> {{ error }}
+  </div>
+  {% endif %}
+
+  <form method="POST" action="/predictdata" id="mainForm">
+
+    <!-- STEP 1: SUBJECT PICKER -->
+    <div class="card" style="animation-delay:0.1s">
+      <div class="step-label">
+        <div class="step-num">1</div>
+        <h2>Pick Your Subjects</h2>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Select all subjects you want predictions for. You can add or remove any time.</p>
+      <div class="subject-grid" id="subjectGrid">
+        {% set subject_colors = {
+          'math':       '#6C63FF',
+          'chemistry':  '#FF6B6B',
+          'physics':    '#4ECDC4',
+          'english':    '#FFD93D',
+          'linux':      '#95E1D3',
+          'python':     '#F38181',
+          'biology':    '#A8E6CF',
+          'history':    '#FFAAA5',
+          'geography':  '#85C1E9',
+          'economics':  '#F8C471',
+          'statistics': '#BB8FCE',
+          'java':       '#FAD7A0'
+        } %}
+        {% set subject_icons = {
+          'math':       '∑',
+          'chemistry':  '⚗',
+          'physics':    '⚛',
+          'english':    '✍',
+          'linux':      '🐧',
+          'python':     '🐍',
+          'biology':    '🧬',
+          'history':    '📜',
+          'geography':  '🌍',
+          'economics':  '📈',
+          'statistics': '📊',
+          'java':       '☕'
+        } %}
+        {% for key, meta in all_subjects.items() %}
+        <div class="subject-chip">
+          <input type="checkbox" name="subjects" id="sub_{{ key }}" value="{{ key }}"
+            {% if loop.index <= 6 %}checked{% endif %}
+            onchange="updateMidtermFields()">
+          <label for="sub_{{ key }}" style="--chip-color:{{ subject_colors.get(key, '#6C63FF') }}">
+            <span class="chip-icon">{{ subject_icons.get(key, '📚') }}</span>
+            <span class="chip-name">{{ meta.label }}</span>
+          </label>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="select-actions">
+        <button type="button" class="btn-ghost" onclick="selectAll()">Select All</button>
+        <button type="button" class="btn-ghost" onclick="clearAll()">Clear All</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: STUDENT PROFILE -->
+    <div class="card" style="animation-delay:0.2s">
+      <div class="step-label">
+        <div class="step-num">2</div>
+        <h2>About You</h2>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:28px;">Quick questions that actually affect your scores. Be honest — this is for you.</p>
+
+      <!-- Hidden fields that map to model inputs -->
+      <input type="hidden" name="gender" id="hGender" value="male">
+      <input type="hidden" name="ethnicity" id="hEthnicity" value="group C">
+      <input type="hidden" name="parental_level_of_education" id="hParentEdu" value="some college">
+      <input type="hidden" name="lunch" id="hLunch" value="standard">
+      <input type="hidden" name="test_preparation_course" id="hTestPrep" value="none">
+
+      <div class="profile-stack">
+
+        <!-- Q1: How many hours do you study? -->
+        <div class="pq-block">
+          <div class="pq-label">
+            <span class="pq-num">01</span>
+            How many hours do you study per day on average?
+          </div>
+          <div class="pq-slider-wrap">
+            <input type="range" name="study_hours" id="studyRange" min="1" max="12" step="0.5" value="5"
+              oninput="updateRange(this)">
+            <div class="range-labels"><span>1 hr</span><span>12 hrs</span></div>
+            <div class="range-value" id="rangeDisplay">5.0 hrs / day</div>
+          </div>
+        </div>
+
+        <!-- Q2: Did you take any exam prep? -->
+        <div class="pq-block">
+          <div class="pq-label">
+            <span class="pq-num">02</span>
+            Did you complete any exam preparation or coaching before this semester?
+          </div>
+          <div class="pill-group" data-field="hTestPrep">
+            <button type="button" class="pill" data-value="none" onclick="setPill(this,'hTestPrep')">No, I didn't</button>
+            <button type="button" class="pill active" data-value="none" onclick="setPill(this,'hTestPrep')">Partially — some self-study</button>
+            <button type="button" class="pill" data-value="completed" onclick="setPill(this,'hTestPrep')">Yes — completed a full course</button>
+          </div>
+        </div>
+
+        <!-- Q3: Highest parent education -->
+        <div class="pq-block">
+          <div class="pq-label">
+            <span class="pq-num">03</span>
+            What's the highest level of education your parent(s) completed?
+          </div>
+          <div class="pill-group" data-field="hParentEdu">
+            <button type="button" class="pill active" data-value="some high school" onclick="setPill(this,'hParentEdu')">Didn't finish school</button>
+            <button type="button" class="pill" data-value="high school" onclick="setPill(this,'hParentEdu')">High school</button>
+            <button type="button" class="pill" data-value="some college" onclick="setPill(this,'hParentEdu')">Some college</button>
+            <button type="button" class="pill" data-value="associate degree" onclick="setPill(this,'hParentEdu')">Associate / Diploma</button>
+            <button type="button" class="pill" data-value="bachelor degree" onclick="setPill(this,'hParentEdu')">Bachelor's degree</button>
+            <button type="button" class="pill" data-value="master degree" onclick="setPill(this,'hParentEdu')">Master's or above</button>
+          </div>
+        </div>
+
+        <!-- Q4: Access to proper meals / nutrition -->
+        <div class="pq-block">
+          <div class="pq-label">
+            <span class="pq-num">04</span>
+            How would you describe your access to regular, proper meals during this semester?
+            <span class="pq-hint">This reflects your overall living situation and energy for studying.</span>
+          </div>
+          <div class="pill-group" data-field="hLunch">
+            <button type="button" class="pill active" data-value="standard" onclick="setPill(this,'hLunch')">Good — I eat well regularly</button>
+            <button type="button" class="pill" data-value="free/reduced" onclick="setPill(this,'hLunch')">Inconsistent — sometimes skip meals</button>
+          </div>
+        </div>
+
+        <!-- Q5: Gender -->
+        <div class="pq-block">
+          <div class="pq-label">
+            <span class="pq-num">05</span>
+            How do you identify?
+          </div>
+          <div class="pill-group" data-field="hGender">
+            <button type="button" class="pill active" data-value="male" onclick="setPill(this,'hGender')">Male</button>
+            <button type="button" class="pill" data-value="female" onclick="setPill(this,'hGender')">Female</button>
+            <button type="button" class="pill" data-value="male" onclick="setPill(this,'hGender')">Prefer not to say</button>
+          </div>
+        </div>
+
+        <!-- Q6: Ethnicity (kept but reframed neutrally) -->
+        <div class="pq-block">
+          <div class="pq-label">
+            <span class="pq-num">06</span>
+            Which demographic group do you belong to? <span class="pq-hint">Used only for statistical calibration of the model.</span>
+          </div>
+          <div class="pill-group" data-field="hEthnicity">
+            <button type="button" class="pill" data-value="group A" onclick="setPill(this,'hEthnicity')">Group A</button>
+            <button type="button" class="pill" data-value="group B" onclick="setPill(this,'hEthnicity')">Group B</button>
+            <button type="button" class="pill active" data-value="group C" onclick="setPill(this,'hEthnicity')">Group C</button>
+            <button type="button" class="pill" data-value="group D" onclick="setPill(this,'hEthnicity')">Group D</button>
+            <button type="button" class="pill" data-value="group E" onclick="setPill(this,'hEthnicity')">Group E</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STEP 3: MID-TERM SCORES -->
+    <div class="card" style="animation-delay:0.3s">
+      <div class="step-label">
+        <div class="step-num">3</div>
+        <h2>Mid-Term Scores <span style="font-size:13px;color:var(--muted);font-weight:400;font-family:'DM Sans',sans-serif;">(optional)</span></h2>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Providing mid-term scores unlocks personalised improvement tips per subject.</p>
+      <div class="midterm-grid" id="midtermGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-area">
+      <button type="submit" class="btn-submit" id="submitBtn" onclick="handleSubmit()">
+        Predict My Performance →
+      </button>
+    </div>
+
+  </form>
+
+  <!-- RESULTS -->
+  {% if results %}
+  <div class="section-divider"><span>Your Predictions</span></div>
+
+  <!-- OVERALL -->
+  <div class="results-hero">
+    <div class="results-hero-left">
+      <h3>Overall Average</h3>
+      <div class="overall-score">{{ overall_avg }}</div>
+      <div class="overall-grade-badge"
+        style="background:rgba(124,106,247,0.15);border:1px solid rgba(124,106,247,0.3);color:var(--accent)">
+        Grade {{ overall_grade }}
+      </div>
+    </div>
+    <div class="grade-bar-wrap">
+      {% set total_subjects = results|length %}
+      {% set bar_colors = {'A':'#6af7c8','B':'#6C63FF','C':'#FFD93D','D':'#f8a94e','F':'#f76a6a'} %}
+      <div class="grade-bars">
+        {% for g, cnt in grade_counts.items() %}
+        <div class="grade-bar-row">
+          <div class="grade-bar-label">{{ g }}</div>
+          <div class="grade-bar-track">
+            <div class="grade-bar-fill"
+              style="width:{{ (cnt / total_subjects * 100)|round(1) }}%;background:{{ bar_colors[g] }}">
+            </div>
+          </div>
+          <div class="grade-bar-count">{{ cnt }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBJECT CARDS -->
+  <div class="results-grid">
+    {% set card_colors = {
+      'math':       '#6C63FF',
+      'chemistry':  '#FF6B6B',
+      'physics':    '#4ECDC4',
+      'english':    '#FFD93D',
+      'linux':      '#95E1D3',
+      'python':     '#F38181',
+      'biology':    '#A8E6CF',
+      'history':    '#FFAAA5',
+      'geography':  '#85C1E9',
+      'economics':  '#F8C471',
+      'statistics': '#BB8FCE',
+      'java':       '#FAD7A0'
+    } %}
+    {% for r in results %}
+    {% set cc = card_colors.get(r.subject, '#6C63FF') %}
+    <div class="result-card" style="--card-color:{{ cc }}">
+      <div class="rc-header">
+        <div class="rc-subject">
+          <div class="rc-icon">{{ r.icon }}</div>
+          <div>
+            <div class="rc-name">{{ r.subject_display }}</div>
+            <div style="font-size:11px;color:var(--muted)">End-term prediction</div>
+          </div>
+        </div>
+        <div class="rc-grade" style="color:{{ cc }}">{{ r.grade }}</div>
+      </div>
+
+      <div class="rc-scores">
+        <div class="rc-score-main">
+          <div class="rc-score-label">Predicted Score</div>
+          <div class="rc-score-value">{{ r.predicted }}</div>
+          <div class="rc-score-sub">out of 100</div>
+        </div>
+        {% if r.midterm is not none %}
+        <div class="rc-midterm-box">
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Mid-Term</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;letter-spacing:-1px">{{ r.midterm }}</div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="rc-progress">
+        <div class="rc-progress-track">
+          <div class="rc-progress-fill" style="width:{{ r.predicted }}%"></div>
+        </div>
+      </div>
+
+      <div class="rc-compare">
+        {% if r.comparison == 'above' %}
+          <span class="compare-arrow compare-up">↑</span>
+          <span style="color:#6af7c8">+{{ r.diff }} above class average ({{ r.avg }})</span>
+        {% elif r.comparison == 'below' %}
+          <span class="compare-arrow compare-down">↓</span>
+          <span style="color:#f76a6a">{{ r.diff }} below class average ({{ r.avg }})</span>
+        {% else %}
+          <span class="compare-arrow compare-eq">→</span>
+          <span style="color:var(--muted)">At class average ({{ r.avg }})</span>
+        {% endif %}
+      </div>
+
+      {% if r.recommendations %}
+      <div class="rc-recs">
+        <div class="rc-recs-label">Tips to Improve</div>
+        {% for rec in r.recommendations[:3] %}
+        <div class="rec-item">{{ rec }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <footer>
+    Built with ML & Flask &nbsp;·&nbsp; ScoreForge v2.0 &nbsp;·&nbsp; Ujjwal Tyagi
+  </footer>
+
+</div>
+
+<script>
+// ---- PILL SELECTION ----
+function setPill(btn, fieldId) {
+  const group = btn.closest('.pill-group');
+  group.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(fieldId).value = btn.dataset.value;
+}
+
+// ---- SUBJECT DATA ----
+const subjectMeta = {
+  math:       { label: 'Mathematics',  icon: '∑',  color: '#6C63FF' },
+  chemistry:  { label: 'Chemistry',    icon: '⚗',  color: '#FF6B6B' },
+  physics:    { label: 'Physics',      icon: '⚛',  color: '#4ECDC4' },
+  english:    { label: 'English',      icon: '✍',  color: '#FFD93D' },
+  linux:      { label: 'Linux',        icon: '🐧', color: '#95E1D3' },
+  python:     { label: 'Python',       icon: '🐍', color: '#F38181' },
+  biology:    { label: 'Biology',      icon: '🧬', color: '#A8E6CF' },
+  history:    { label: 'History',      icon: '📜', color: '#FFAAA5' },
+  geography:  { label: 'Geography',    icon: '🌍', color: '#85C1E9' },
+  economics:  { label: 'Economics',    icon: '📈', color: '#F8C471' },
+  statistics: { label: 'Statistics',  icon: '📊', color: '#BB8FCE' },
+  java:       { label: 'Java',         icon: '☕', color: '#FAD7A0' },
+};
+
+function updateMidtermFields() {
+  const grid = document.getElementById('midtermGrid');
+  const checked = [...document.querySelectorAll('input[name="subjects"]:checked')].map(c => c.value);
+  grid.innerHTML = '';
+  checked.forEach(key => {
+    const meta = subjectMeta[key] || { label: key, icon: '📚', color: '#888' };
+    const existing = document.querySelector(`input[name="${key}_midterm"]`);
+    const val = existing ? existing.value : '';
+    grid.innerHTML += `
+      <div class="midterm-field">
+        <div class="midterm-label">
+          <span class="midterm-icon">${meta.icon}</span>
+          ${meta.label}
+        </div>
+        <input type="number" name="${key}_midterm" placeholder="0 – 100"
+          min="0" max="100" value="${val}"
+          style="border-left: 3px solid ${meta.color}; border-radius: var(--radius-sm); background: var(--surface2); color: var(--text); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; width: 100%;">
+      </div>`;
+  });
+}
+
+// ---- RANGE ----
+function updateRange(el) {
+  const v = parseFloat(el.value);
+  document.getElementById('rangeDisplay').textContent = v.toFixed(1) + ' hours/day';
+  const pct = ((v - 1) / 11) * 100;
+  el.style.setProperty('--val', pct + '%');
+}
+// init
+const rangeEl = document.getElementById('studyRange');
+if (rangeEl) updateRange(rangeEl);
+
+// ---- SELECT ALL / CLEAR ----
+function selectAll() {
+  document.querySelectorAll('input[name="subjects"]').forEach(c => c.checked = true);
+  updateMidtermFields();
+}
+function clearAll() {
+  document.querySelectorAll('input[name="subjects"]').forEach(c => c.checked = false);
+  updateMidtermFields();
+}
+
+// ---- SUBMIT LOADING ----
+function handleSubmit() {
+  const btn = document.getElementById('submitBtn');
+  btn.innerHTML = '<span class="spinner"></span> Predicting…';
+  btn.classList.add('loading');
+}
+
+// ---- INIT ----
+updateMidtermFields();
+
+// Animate progress bars on results load
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.rc-progress-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.width = '0';
+    requestAnimationFrame(() => { el.style.width = w; });
+  });
+  document.querySelectorAll('.grade-bar-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.width = '0';
+    requestAnimationFrame(() => { el.style.width = w; });
+  });
+});
+</script>
+
+</body>
+</html>

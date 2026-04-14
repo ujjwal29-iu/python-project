@@ -1,0 +1,201 @@
+gender,race_ethnicity,parental_level_of_education,lunch,test_preparation_course,study_hours,math_score,chemistry_score,physics_score,english_score,linux_score,python_score
+male,group C,some college,free/reduced,completed,6.4,100,96,93,92,91,100
+male,group E,some high school,free/reduced,none,3.8,43,46,52,72,69,44
+male,group E,some high school,standard,none,8.8,71,100,98,90,71,80
+female,group C,master degree,free/reduced,none,2.0,55,74,46,65,35,37
+female,group C,associate degree,free/reduced,none,4.5,58,64,70,60,53,81
+female,group B,master degree,standard,none,3.7,73,76,80,72,53,79
+male,group E,associate degree,free/reduced,completed,1.6,63,58,65,58,53,53
+female,group D,associate degree,free/reduced,completed,5.2,84,65,63,74,62,84
+male,group B,associate degree,free/reduced,none,3.7,56,80,62,83,59,49
+male,group E,high school,standard,none,5.2,83,90,78,75,66,52
+male,group C,high school,free/reduced,completed,4.9,91,59,79,60,57,75
+female,group E,bachelor degree,standard,completed,5.4,99,59,89,87,75,67
+male,group A,some college,standard,none,2.3,62,64,45,70,46,78
+male,group D,some college,free/reduced,none,7.0,86,84,58,85,67,57
+female,group A,associate degree,free/reduced,none,5.7,66,62,82,69,83,78
+male,group C,associate degree,standard,completed,4.0,87,71,63,82,80,70
+female,group D,bachelor degree,standard,none,1.9,48,34,68,49,51,28
+female,group C,some high school,standard,none,6.6,86,74,68,71,42,75
+female,group C,some college,standard,none,2.2,70,73,62,66,27,54
+female,group E,bachelor degree,standard,none,2.2,83,85,65,49,56,49
+male,group B,high school,free/reduced,completed,6.3,69,92,92,94,56,96
+female,group A,associate degree,free/reduced,completed,5.2,92,78,84,100,51,81
+female,group E,master degree,free/reduced,completed,3.2,69,57,70,55,95,66
+female,group A,some high school,free/reduced,completed,3.9,78,56,90,85,100,53
+male,group E,bachelor degree,standard,none,5.2,97,81,70,75,76,74
+female,group D,master degree,free/reduced,none,5.8,98,67,85,70,75,78
+female,group B,bachelor degree,free/reduced,none,2.5,63,60,70,50,52,52
+female,group D,bachelor degree,free/reduced,completed,6.3,88,85,95,81,100,84
+female,group E,high school,standard,completed,4.9,90,100,87,85,80,83
+female,group E,master degree,standard,none,5.8,66,77,97,95,61,59
+male,group C,bachelor degree,standard,completed,2.4,87,86,66,69,68,49
+male,group B,bachelor degree,standard,completed,1.0,54,52,63,62,60,78
+female,group E,associate degree,standard,none,5.1,69,76,72,89,76,79
+female,group D,master degree,standard,completed,5.1,94,90,84,98,92,100
+female,group E,some high school,free/reduced,none,6.9,82,65,74,61,49,48
+male,group B,master degree,standard,none,8.4,84,100,87,93,79,100
+male,group C,master degree,free/reduced,none,5.0,70,61,74,83,77,52
+female,group E,master degree,free/reduced,completed,3.3,60,76,88,72,57,80
+female,group A,high school,free/reduced,none,7.2,78,82,71,98,63,66
+male,group A,some college,standard,completed,9.2,94,100,100,90,100,100
+female,group B,associate degree,free/reduced,none,1.0,50,37,36,55,67,62
+female,group E,high school,standard,completed,2.7,59,74,69,56,62,68
+female,group B,some high school,free/reduced,completed,3.3,89,67,82,76,72,85
+female,group A,some high school,standard,none,1.0,68,64,75,46,25,25
+female,group C,some high school,free/reduced,none,5.2,66,62,67,70,62,36
+female,group C,master degree,free/reduced,none,7.8,81,89,85,94,69,67
+male,group A,master degree,standard,none,7.4,82,91,78,77,80,74
+female,group E,master degree,free/reduced,none,3.4,72,57,57,83,65,67
+male,group C,some high school,free/reduced,none,2.7,59,34,60,61,27,33
+male,group B,master degree,standard,completed,5.2,89,100,96,77,70,100
+female,group C,associate degree,free/reduced,none,3.7,54,67,73,61,51,65
+male,group E,master degree,free/reduced,none,3.4,63,69,68,65,78,67
+female,group E,some high school,standard,completed,9.7,88,93,92,100,100,100
+female,group C,high school,standard,none,7.5,89,81,67,84,44,76
+female,group B,associate degree,standard,completed,4.0,93,86,88,68,77,69
+male,group C,some high school,standard,none,4.8,78,75,86,72,49,43
+female,group C,bachelor degree,standard,none,6.1,73,100,77,70,87,51
+male,group E,some high school,standard,completed,5.1,97,83,92,90,97,85
+male,group D,high school,standard,completed,4.0,77,55,75,69,71,35
+male,group A,bachelor degree,standard,none,3.0,60,64,53,81,62,63
+female,group B,bachelor degree,standard,completed,1.0,78,56,66,80,55,67
+male,group A,high school,free/reduced,none,5.6,67,56,70,72,29,82
+male,group B,associate degree,free/reduced,completed,2.6,75,34,67,70,67,73
+male,group A,high school,free/reduced,none,6.7,67,86,70,85,63,61
+male,group A,master degree,free/reduced,completed,3.0,88,64,74,64,94,61
+male,group C,some college,free/reduced,none,6.2,60,98,97,73,65,67
+male,group A,associate degree,standard,none,4.3,59,97,89,62,78,67
+male,group D,associate degree,free/reduced,none,3.6,70,54,54,76,51,60
+female,group A,some high school,free/reduced,none,9.5,92,75,64,76,67,92
+female,group A,some high school,standard,none,8.4,87,65,76,88,69,60
+female,group E,some high school,standard,none,5.8,79,77,98,67,54,65
+female,group E,associate degree,standard,none,7.8,94,89,81,83,74,59
+male,group C,high school,free/reduced,none,6.4,78,60,68,57,88,92
+female,group B,some high school,free/reduced,none,8.2,89,82,81,78,70,84
+male,group B,high school,standard,none,3.7,66,70,79,45,49,76
+female,group E,bachelor degree,standard,completed,4.5,97,84,100,89,71,97
+male,group C,some high school,standard,completed,5.5,86,83,64,56,67,95
+male,group D,bachelor degree,free/reduced,completed,5.7,90,74,100,81,99,81
+male,group C,some college,standard,completed,10.3,100,99,100,100,70,91
+female,group E,master degree,standard,completed,6.8,100,95,83,89,87,94
+female,group A,bachelor degree,free/reduced,none,6.3,63,100,77,84,84,77
+female,group C,bachelor degree,free/reduced,none,1.6,54,23,66,44,42,51
+female,group B,master degree,standard,none,1.8,51,75,70,62,43,79
+male,group C,master degree,standard,completed,1.0,59,71,64,79,79,54
+male,group D,associate degree,standard,completed,4.8,87,82,100,91,71,71
+female,group E,bachelor degree,standard,none,4.7,78,86,72,85,78,67
+female,group B,some high school,free/reduced,none,5.6,70,75,58,69,56,56
+female,group A,some high school,free/reduced,none,8.2,91,75,89,74,73,79
+female,group A,some college,standard,none,8.5,83,85,95,94,78,81
+male,group B,associate degree,free/reduced,none,1.5,60,65,64,59,28,38
+female,group E,associate degree,standard,completed,6.0,78,83,90,73,68,100
+female,group A,some high school,free/reduced,none,6.5,91,99,85,100,35,68
+female,group A,master degree,standard,completed,3.4,89,77,76,77,89,85
+female,group D,bachelor degree,free/reduced,none,6.5,79,62,72,79,50,66
+female,group A,high school,free/reduced,completed,10.0,92,100,100,94,96,100
+female,group E,master degree,standard,none,1.9,62,81,78,54,24,55
+male,group A,some high school,standard,none,5.2,70,79,64,67,43,65
+female,group B,high school,standard,none,4.7,84,65,72,68,44,89
+male,group B,some college,free/reduced,none,3.6,67,61,59,69,40,50
+male,group B,high school,standard,completed,4.5,72,81,81,65,71,82
+male,group E,some college,free/reduced,none,3.2,76,60,67,63,32,61
+male,group C,master degree,standard,completed,2.3,79,76,68,62,78,68
+female,group D,associate degree,free/reduced,none,3.1,59,82,88,67,35,57
+male,group B,high school,free/reduced,none,5.3,78,76,62,71,62,66
+female,group E,bachelor degree,standard,completed,6.7,78,100,94,93,94,83
+female,group B,high school,free/reduced,none,6.2,87,81,77,82,31,78
+male,group B,some college,standard,none,1.9,64,41,69,74,50,44
+male,group D,bachelor degree,free/reduced,none,5.8,71,67,65,82,37,57
+male,group D,bachelor degree,standard,none,6.7,83,85,97,86,76,88
+female,group C,high school,standard,none,1.9,73,45,66,70,62,45
+female,group C,master degree,free/reduced,none,4.2,70,59,76,67,65,70
+male,group E,some college,standard,completed,7.8,89,93,97,100,96,74
+female,group B,some college,standard,completed,6.1,73,87,100,84,92,88
+male,group D,some college,free/reduced,none,3.7,57,69,51,88,53,57
+female,group C,some high school,standard,none,5.6,80,77,86,97,47,57
+male,group D,associate degree,standard,completed,1.6,58,82,46,79,70,42
+male,group E,bachelor degree,standard,completed,1.4,74,68,68,61,57,75
+female,group A,bachelor degree,free/reduced,none,4.5,77,78,73,54,62,87
+male,group B,some high school,standard,none,5.5,86,65,77,88,81,60
+female,group A,some college,free/reduced,none,3.5,74,55,53,60,51,45
+male,group B,high school,standard,completed,1.9,72,80,61,75,47,67
+male,group E,high school,standard,none,7.8,88,70,94,64,82,53
+female,group E,some college,free/reduced,completed,6.4,89,100,92,73,89,60
+male,group A,some high school,free/reduced,none,6.0,69,72,67,57,69,63
+female,group D,high school,standard,completed,4.0,73,87,74,75,74,78
+female,group B,associate degree,standard,completed,4.2,82,87,85,100,82,86
+female,group B,associate degree,free/reduced,none,6.1,80,68,66,68,62,82
+male,group B,high school,standard,completed,2.3,79,84,76,71,55,72
+female,group B,bachelor degree,standard,none,4.2,79,68,69,72,68,62
+male,group D,some college,free/reduced,completed,5.3,68,89,82,76,78,90
+female,group B,some high school,standard,none,3.0,76,78,74,51,31,40
+female,group A,associate degree,free/reduced,none,6.1,56,74,86,63,70,61
+female,group C,bachelor degree,standard,none,5.0,83,66,82,67,93,92
+male,group D,associate degree,standard,completed,2.4,54,74,81,81,84,75
+female,group D,bachelor degree,standard,completed,6.4,100,96,95,100,64,89
+female,group C,some college,standard,none,5.7,77,93,93,85,83,58
+female,group C,bachelor degree,standard,none,5.8,81,65,76,66,72,97
+male,group C,master degree,standard,none,2.1,54,72,59,74,55,77
+female,group C,master degree,standard,none,3.1,71,62,63,43,46,93
+male,group E,bachelor degree,free/reduced,completed,4.9,85,68,91,70,58,56
+female,group E,some college,standard,completed,5.6,92,91,100,87,57,73
+male,group E,some high school,standard,none,4.5,68,85,75,85,89,57
+male,group D,master degree,free/reduced,completed,1.0,62,51,77,75,63,38
+female,group E,some high school,free/reduced,completed,7.3,90,88,100,98,80,100
+male,group B,high school,standard,completed,1.0,86,64,74,76,34,90
+female,group E,associate degree,standard,none,7.6,100,82,85,74,93,99
+male,group B,master degree,standard,none,8.8,100,88,100,96,88,82
+male,group E,master degree,standard,none,8.0,83,100,100,100,55,92
+female,group C,high school,free/reduced,none,9.2,98,68,85,98,88,89
+male,group A,high school,free/reduced,none,10.5,100,100,100,100,88,74
+male,group E,some college,free/reduced,completed,4.9,58,97,81,71,61,71
+male,group D,some college,free/reduced,completed,4.8,83,67,76,79,49,86
+female,group A,master degree,standard,completed,8.0,100,100,80,96,69,87
+female,group A,master degree,free/reduced,none,6.7,100,64,84,76,85,99
+male,group C,master degree,standard,completed,8.3,100,100,100,91,85,87
+female,group D,associate degree,standard,none,7.0,98,74,73,76,66,80
+female,group C,high school,free/reduced,completed,7.5,92,86,88,68,98,86
+female,group E,high school,standard,none,5.4,75,74,76,81,58,56
+male,group A,some college,free/reduced,none,5.5,62,75,83,75,87,76
+female,group D,some college,free/reduced,none,5.3,77,87,65,60,90,67
+female,group E,high school,standard,none,6.8,77,100,71,93,85,90
+female,group E,some high school,standard,completed,1.5,79,49,56,55,56,70
+male,group B,some college,standard,none,3.0,64,63,79,62,47,81
+male,group E,high school,free/reduced,none,6.8,98,95,71,71,94,48
+male,group D,master degree,standard,completed,2.0,90,64,83,58,59,86
+male,group C,associate degree,standard,none,8.3,100,82,71,92,85,80
+male,group B,some high school,standard,completed,4.8,78,69,75,81,66,57
+female,group E,master degree,standard,completed,5.3,88,100,77,89,81,88
+male,group E,bachelor degree,standard,completed,1.7,61,73,77,78,73,61
+female,group C,high school,standard,completed,7.9,95,95,99,77,86,100
+male,group B,high school,standard,none,5.1,74,74,62,63,74,86
+female,group C,associate degree,standard,none,5.4,87,76,71,69,67,60
+female,group C,associate degree,standard,completed,7.4,100,88,76,98,96,87
+female,group A,some high school,standard,completed,2.9,76,80,81,51,63,69
+male,group B,associate degree,standard,completed,4.7,89,88,81,75,70,68
+female,group A,master degree,free/reduced,none,8.5,90,85,88,85,86,76
+male,group B,master degree,free/reduced,none,4.5,62,74,67,60,100,39
+male,group D,some high school,standard,none,6.9,65,90,63,83,57,80
+male,group E,associate degree,standard,completed,3.7,90,93,75,62,60,81
+female,group E,associate degree,standard,none,3.1,62,68,67,50,65,67
+male,group D,high school,free/reduced,completed,4.3,86,64,68,93,51,70
+male,group C,bachelor degree,free/reduced,completed,4.5,69,65,94,65,83,80
+male,group C,high school,free/reduced,completed,8.1,100,94,82,79,57,93
+male,group A,some high school,standard,completed,5.5,86,100,86,67,82,64
+male,group D,some college,free/reduced,none,6.2,86,86,86,41,100,75
+male,group A,some college,standard,completed,4.6,87,76,77,93,84,100
+male,group B,associate degree,standard,none,7.9,83,82,90,73,79,97
+male,group C,high school,free/reduced,none,6.5,82,84,86,85,52,64
+female,group B,some college,standard,none,5.8,78,75,91,97,90,76
+female,group C,high school,standard,none,5.9,74,73,62,84,59,69
+female,group D,bachelor degree,standard,none,2.3,68,78,37,73,63,51
+female,group D,some college,standard,completed,6.8,91,91,92,81,100,95
+male,group B,bachelor degree,standard,completed,8.4,100,89,100,100,74,100
+male,group A,associate degree,free/reduced,none,7.2,86,89,72,86,71,83
+male,group C,high school,standard,completed,6.0,89,88,100,90,85,72
+female,group C,associate degree,standard,completed,4.7,89,72,84,75,76,65
+female,group A,high school,standard,none,3.2,66,51,57,57,56,68
+female,group A,some high school,free/reduced,none,4.0,40,62,77,63,61,63
+female,group B,some high school,standard,completed,5.4,95,81,78,92,56,86
+male,group B,associate degree,free/reduced,completed,1.7,66,68,45,66,69,81
